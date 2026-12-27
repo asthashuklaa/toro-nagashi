@@ -186,7 +186,7 @@ npm run dev
 ### Option C — Production Build & Docker (Single Container)
 ```bash
 docker build -t toro-nagashi .
-docker run -p 8000:8000 toro-nagashi
+docker run -p 8000:10000 toro-nagashi
 ```
 Open `http://localhost:8000`. Both the Phaser game and live `/api/leaderboard` & `/api/wishes` endpoints are served from one container.
 
@@ -207,6 +207,26 @@ This repository includes ready-to-use configs for three free hosts:
 - **GitHub Pages:** In your GitHub repo → **Settings → Pages → Source: GitHub Actions**. `.github/workflows/deploy.yml` auto-deploys every push to `main`.
 
 > **Live Demo Link:** **[https://toro-nagashi-iota.vercel.app](https://toro-nagashi-iota.vercel.app)** *(deployed on Vercel — play directly in your browser with zero login or install!)*
+
+### Live Deployment Links
+
+| Service | URL |
+|---|---|
+| Primary Game (Vercel) | [Play Now](https://toro-nagashi-iota.vercel.app) |
+| Backup Game (GitHub Pages) | [Play Now](https://asthashuklaa.github.io/toro-nagashi/) |
+| Backend (Render) | [API Health](https://toro-nagashi-river-of-lanterns.onrender.com/api/health) |
+
+### Backend Reliability
+
+- All three automated backend tests passed.
+- Vercel is connected to the live FastAPI backend.
+- Local storage fallback keeps the game playable when the API is unavailable.
+
+### Hosting Limitations
+
+- Render's free instance may require 50 seconds or more to wake up after inactivity.
+- SQLite data may reset after a backend restart or redeployment because free Render storage is ephemeral.
+- Core gameplay remains available independently of backend availability.
 
 ---
 

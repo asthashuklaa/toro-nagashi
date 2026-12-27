@@ -161,7 +161,7 @@ toro-nagashi/
 
 ### Option A — Quick Play Locally (Frontend Only)
 ```bash
-git clone https://github.com/<your-username>/toro-nagashi.git
+git clone https://github.com/asthashuklaa/toro-nagashi.git
 cd toro-nagashi
 npm install
 npm run dev

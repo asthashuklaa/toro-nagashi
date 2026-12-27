@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: toro-nagashi-river-of-lanterns
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: SHRINE_DB_PATH
+        value: /app/data/shrine.db

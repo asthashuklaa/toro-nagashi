@@ -6,6 +6,8 @@
 
 *Paint glowing incense currents across twilight waters to guide ancestral paper lanterns through misty torii gates before dawn.*
 
+[![Play Live](https://img.shields.io/badge/▶_Play_Live-toro--nagashi--iota.vercel.app-c9382b.svg?style=for-the-badge)](https://toro-nagashi-iota.vercel.app)
+
 [![MIT License](https://img.shields.io/badge/License-MIT-eeb95a.svg)](./LICENSE)
 [![Phaser 3](https://img.shields.io/badge/Engine-Phaser%203.88-6ce8ca.svg)](https://phaser.io/)
 [![Vite](https://img.shields.io/badge/Bundler-Vite%206-ff8da8.svg)](https://vitejs.dev/)
@@ -204,7 +206,7 @@ This repository includes ready-to-use configs for three free hosts:
 - **Vercel (Instant Global Static CDN):** Import the repo on [Vercel](https://vercel.com) → `vercel.json` builds `dist/` automatically with zero cold start. *(Optional: set `VITE_API_URL` to your Render URL to share the live leaderboard across both hosts.)*
 - **GitHub Pages:** In your GitHub repo → **Settings → Pages → Source: GitHub Actions**. `.github/workflows/deploy.yml` auto-deploys every push to `main`.
 
-> **Live Demo Link:** _Add your deployed URL here after pushing to GitHub & deploying (e.g., `https://toro-nagashi.vercel.app` or `https://toro-nagashi-river-of-lanterns.onrender.com`)._
+> **Live Demo Link:** **[https://toro-nagashi-iota.vercel.app](https://toro-nagashi-iota.vercel.app)** *(deployed on Vercel — play directly in your browser with zero login or install!)*
 
 ---
 

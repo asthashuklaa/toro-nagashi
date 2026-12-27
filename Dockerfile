@@ -16,7 +16,7 @@ WORKDIR /app
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PORT=8000 \
+    PORT=10000 \
     SHRINE_DB_PATH=/app/data/shrine.db
 
 COPY backend/requirements.txt ./backend/requirements.txt
@@ -27,5 +27,5 @@ COPY --from=frontend-builder /app/dist ./dist
 
 RUN mkdir -p /app/data
 
-EXPOSE 8000
-CMD ["sh", "-c", "uvicorn backend.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
+EXPOSE 10000
+CMD ["sh", "-c", "exec uvicorn backend.main:app --host 0.0.0.0 --port ${PORT:-10000} --proxy-headers --no-access-log"]

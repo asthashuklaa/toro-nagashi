@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 import sqlite3
+from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal
@@ -109,10 +110,17 @@ def init_db() -> None:
         conn.commit()
 
 
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    init_db()
+    yield
+
+
 app = FastAPI(
     title="Tōrō Nagashi Shrine Ledger API",
     version="1.0.0",
     description="Persistent high score leaderboard & ancestral lantern wish board.",
+    lifespan=lifespan,
 )
 
 app.add_middleware(
@@ -122,11 +130,6 @@ app.add_middleware(
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
-
-
-@app.on_event("startup")
-def on_startup() -> None:
-    init_db()
 
 
 @app.get("/api/health")

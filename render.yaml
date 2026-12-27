@@ -7,5 +7,7 @@ services:
     healthCheckPath: /api/health
     autoDeploy: true
     envVars:
+      - key: PORT
+        value: 10000
       - key: SHRINE_DB_PATH
         value: /app/data/shrine.db

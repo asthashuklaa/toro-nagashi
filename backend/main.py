@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import os
 import sqlite3
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, closing
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal
@@ -50,7 +50,7 @@ def _connect() -> sqlite3.Connection:
 
 
 def init_db() -> None:
-    with _connect() as conn:
+    with closing(_connect()) as conn, conn:
         conn.execute(
             """
             CREATE TABLE IF NOT EXISTS leaderboard (
@@ -145,7 +145,7 @@ def health_check() -> dict:
 def get_leaderboard(limit: int = 12) -> dict:
     safe_limit = max(1, min(limit, 50))
     init_db()
-    with _connect() as conn:
+    with closing(_connect()) as conn, conn:
         rows = conn.execute(
             """
             SELECT id, name, night, score, resonance, wish, crest, created_at
@@ -165,7 +165,7 @@ def create_leaderboard_entry(payload: ScoreEntryIn) -> dict:
     created_at = datetime.now(timezone.utc).isoformat()
     init_db()
 
-    with _connect() as conn:
+    with closing(_connect()) as conn, conn:
         cur = conn.execute(
             """
             INSERT INTO leaderboard (name, night, score, resonance, wish, crest, created_at)
@@ -200,7 +200,7 @@ def create_leaderboard_entry(payload: ScoreEntryIn) -> dict:
 def get_wishes(limit: int = 15) -> dict:
     safe_limit = max(1, min(limit, 50))
     init_db()
-    with _connect() as conn:
+    with closing(_connect()) as conn, conn:
         rows = conn.execute(
             """
             SELECT id, name, message, crest, created_at
@@ -223,7 +223,7 @@ def create_wish(payload: WishEntryIn) -> dict:
     created_at = datetime.now(timezone.utc).isoformat()
     init_db()
 
-    with _connect() as conn:
+    with closing(_connect()) as conn, conn:
         cur = conn.execute(
             """
             INSERT INTO wishes (name, message, crest, created_at)
